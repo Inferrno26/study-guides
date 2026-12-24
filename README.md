@@ -1,21 +1,9 @@
-# Midterm Study Guides
+# Hotel Radhime walkthrough
 
-Fall 2026 midterm guides: Data Mining (CEN376), Artificial Intelligence (CEN352), Computer Networks.
+A 3D walkthrough of floors 2 and 3, to share by link. No dependencies: `npm start` (port 3000, or `PORT`). Railway deploys `main`.
 
-- `/` home page with all guides
-- `/data-mining`, `/ai`, `/networks`; add `#test` (full test), `#play` (quick quiz) or `#cards` (flashcards)
+- `public/` is the site. `public/data/floor-N.json` holds the plans and furniture.
+- `public/data/saved.json` is the design (colours and changes) as it was when the site was last updated.
+- Visitors can try things, but nothing they change is saved.
 
-No dependencies. Sounds and music are synthesized in the browser (fx.js); toggles are in the top bar. Run locally with `npm start` (port 3000, or `PORT`).
-
-## Deploy on Railway
-1. Push this folder to a new GitHub repo.
-2. Railway: New → GitHub Repo → pick it. It detects Node and runs `npm start`.
-3. Settings → Networking → Generate Domain to test it, then move `llokum.bet` over
-   (remove it from the llokum service first, add it here, update the DNS CNAME).
-
-## Progress features (all stored per device, no accounts)
-- Daily review (spaced repetition), weak spots, topic mastery: `public/progress.js`
-- XP, levels, a daily goal of 20, day streaks and badges
-- Midterm countdown: students set their own date on each course page, or put the
-  real dates in `EXAMS` at the top of `public/progress.js` so everyone gets them.
-- Add `#review` to a course URL to open the daily review directly.
+The Fall 2026 midterm study guides that used to be here are on the branch `midterm-guides`.

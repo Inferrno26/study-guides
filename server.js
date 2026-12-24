@@ -1,63 +1,29 @@
-// Tiny zero-dependency static server for the study guides.
-const http = require('node:http');
-const fs = require('node:fs');
-const path = require('node:path');
-const zlib = require('node:zlib');
+// Tiny zero-dependency static server for the hotel walkthrough.
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), crypto = require('node:crypto');
 
-const PORT = process.env.PORT || 3000;
-const ROOT = path.join(__dirname, 'public');
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.ico': 'image/x-icon',
-};
+const PORT = process.env.PORT || 3000, ROOT = path.join(__dirname, 'public');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
-// Load and pre-compress every file once at startup.
+// Load and compress every file once at startup. Only these files can be served.
 const files = new Map();
-for (const name of fs.readdirSync(ROOT)) {
-  const full = path.join(ROOT, name);
-  if (!fs.statSync(full).isFile()) continue;
-  const body = fs.readFileSync(full);
-  const type = TYPES[path.extname(name)] || 'application/octet-stream';
-  files.set('/' + name, { body, gz: zlib.gzipSync(body), type });
-}
-
-function resolve(urlPath) {
-  if (urlPath === '/' || urlPath === '') return '/index.html';
-  const clean = urlPath.replace(/\/+$/, '');
-  if (files.has(clean)) return clean;
-  if (files.has(clean + '.html')) return clean + '.html'; // /ai -> /ai.html
-  return null;
-}
+(function walk(dir, url) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) { walk(full, `${url}${e.name}/`); continue; }
+    const body = fs.readFileSync(full);
+    files.set(url + e.name, { body, gz: zlib.gzipSync(body), type: TYPES[path.extname(e.name)] || 'application/octet-stream', tag: `"${crypto.createHash('sha1').update(body).digest('hex').slice(0, 16)}"` });
+  }
+})(ROOT, '/');
+files.set('/robots.txt', (b => ({ body: b, gz: zlib.gzipSync(b), type: 'text/plain; charset=utf-8', tag: '"robots"' }))(Buffer.from('User-agent: *\nDisallow: /\n'))); // people with the link, not search engines
 
 http.createServer((req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD' });
-    return res.end();
-  }
-  let pathname;
-  try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
-  catch { res.writeHead(400); return res.end('Bad request'); }
-
-  const key = resolve(pathname);
-  if (!key) {
-    res.writeHead(302, { Location: '/' });
-    return res.end();
-  }
-  const f = files.get(key);
-  const gzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
-  const headers = {
-    'Content-Type': f.type,
-    'Cache-Control': 'no-cache',
-    'X-Content-Type-Options': 'nosniff',
-    Vary: 'Accept-Encoding',
-  };
-  if (gzip) headers['Content-Encoding'] = 'gzip';
-  const body = gzip ? f.gz : f.body;
-  headers['Content-Length'] = body.length;
-  res.writeHead(200, headers);
-  res.end(req.method === 'HEAD' ? undefined : body);
-}).listen(PORT, () => console.log(`Study guides on port ${PORT}`));
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
+  let name; try { name = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); return res.end('Bad request'); }
+  const f = files.get(name === '/' ? '/index.html' : name);
+  if (!f) { if (path.extname(name)) { res.writeHead(404); return res.end('Not found'); } res.writeHead(302, { Location: '/' }); return res.end(); } // old study-guide links land on the walkthrough
+  const head = { 'Content-Type': f.type, 'Cache-Control': 'no-cache', ETag: f.tag, 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', Vary: 'Accept-Encoding' };
+  if (req.headers['if-none-match'] === f.tag) { res.writeHead(304, head); return res.end(); }
+  const gzip = /\bgzip\b/.test(req.headers['accept-encoding'] || ''), body = gzip ? f.gz : f.body;
+  if (gzip) head['Content-Encoding'] = 'gzip'; head['Content-Length'] = body.length;
+  res.writeHead(200, head); res.end(req.method === 'HEAD' ? undefined : body);
+}).listen(PORT, () => console.log(`Hotel walkthrough on port ${PORT}`));

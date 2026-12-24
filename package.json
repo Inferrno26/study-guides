@@ -1,8 +1,8 @@
 {
-  "name": "midterm-study-guides",
+  "name": "hotel-radhime-walkthrough",
   "version": "1.0.0",
   "private": true,
-  "description": "Fall 2026 midterm study guides (Data Mining, AI, Computer Networks)",
+  "description": "3D walkthrough of Hotel Radhime, floors 2 and 3",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

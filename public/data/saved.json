@@ -1,0 +1,215 @@
+{
+ "edits": {
+  "f2--f2-wall-56": {
+   "floor": 2,
+   "id": "f2-wall-56",
+   "object": {
+    "a": [
+     -10.713,
+     -7.066
+    ],
+    "b": [
+     -10.713,
+     6.983
+    ],
+    "colours": {
+     "wall@2.03-": "#5f8fa8"
+    },
+    "id": "f2-wall-56",
+    "t": 0.26,
+    "type": "wall"
+   }
+  },
+  "f2--f2-wall-58": {
+   "floor": 2,
+   "id": "f2-wall-58",
+   "object": {
+    "a": [
+     -10.601,
+     -0.024
+    ],
+    "b": [
+     -5.69,
+     -0.024
+    ],
+    "colours": {
+     "wall@2.03+": "#f8f8f6"
+    },
+    "id": "f2-wall-58",
+    "new": true,
+    "t": 0.19,
+    "type": "wall"
+   }
+  },
+  "f2--r201-bath-tiles-1": {
+   "floor": 2,
+   "id": "r201-bath-tiles-1",
+   "object": {
+    "colours": {
+     "tile": "#ede3d2"
+    },
+    "id": "r201-bath-tiles-1",
+    "poly": [
+     [
+      -10.577,
+      -1.915
+     ],
+     [
+      -10.577,
+      -0.128
+     ],
+     [
+      -7.787,
+      -0.128
+     ],
+     [
+      -7.787,
+      -1.915
+     ]
+    ],
+    "room": "2.01 bath",
+    "type": "tiles"
+   }
+  },
+  "f2--r201-wardrobe-1": {
+   "floor": 2,
+   "id": "r201-wardrobe-1",
+   "object": {
+    "colours": {
+     "metal": "#1e1e1e",
+     "wood": "#e4d6c2"
+    },
+    "d": 0.5,
+    "id": "r201-wardrobe-1",
+    "r": 180,
+    "room": "2.01",
+    "type": "wall-wardrobe",
+    "w": 1.4,
+    "x": -9.921,
+    "z": -2.378
+   }
+  },
+  "f2--r203-bath-tiles-1": {
+   "floor": 2,
+   "id": "r203-bath-tiles-1",
+   "object": {
+    "colours": {
+     "tile": "#ede3d2"
+    },
+    "id": "r203-bath-tiles-1",
+    "poly": [
+     [
+      -10.577,
+      0.079
+     ],
+     [
+      -10.577,
+      1.818
+     ],
+     [
+      -7.787,
+      1.818
+     ],
+     [
+      -7.787,
+      0.079
+     ]
+    ],
+    "room": "2.03 bath",
+    "type": "tiles"
+   }
+  },
+  "f2--r203-wardrobe-1": {
+   "floor": 2,
+   "id": "r203-wardrobe-1",
+   "object": {
+    "colours": {
+     "wood": "#e4d6c2"
+    },
+    "d": 0.5,
+    "id": "r203-wardrobe-1",
+    "r": 0,
+    "room": "2.03",
+    "type": "wall-wardrobe",
+    "w": 1.4,
+    "x": -9.921,
+    "z": 2.281
+   }
+  },
+  "f2--r205b-chair-1": {
+   "floor": 2,
+   "id": "r205b-chair-1",
+   "object": {
+    "d": 0.45,
+    "id": "r205b-chair-1",
+    "r": -90,
+    "room": "2.05b",
+    "type": "chair",
+    "w": 0.45,
+    "x": -0.486,
+    "z": 6.565
+   }
+  },
+  "f2--r205b-chair-2": {
+   "floor": 2,
+   "id": "r205b-chair-2",
+   "object": {
+    "d": 0.45,
+    "id": "r205b-chair-2",
+    "r": 90,
+    "room": "2.05b",
+    "type": "chair",
+    "w": 0.45,
+    "x": 0.7,
+    "z": 6.95
+   }
+  },
+  "f2--r206-table-1": {
+   "floor": 2,
+   "id": "r206-table-1",
+   "object": {
+    "d": 0.7,
+    "id": "r206-table-1",
+    "r": 0,
+    "room": "2.06",
+    "type": "table",
+    "w": 0.7,
+    "x": 6.9,
+    "z": -4.75
+   }
+  },
+  "f2--r208-table-1": {
+   "floor": 2,
+   "id": "r208-table-1",
+   "object": {
+    "d": 0.5,
+    "id": "r208-table-1",
+    "r": 0,
+    "room": "2.08",
+    "type": "coffee-table",
+    "w": 0.9,
+    "x": 6.954,
+    "z": 4.667
+   }
+  }
+ },
+ "looks": {
+  "hotel": {
+   "colours": {
+    "curtain": "#a9c2d1"
+   },
+   "from": "coastal/0"
+  },
+  "room--201": {
+   "colours": {
+    "floor": "#d8c6a4"
+   }
+  },
+  "room--203": {
+   "colours": {
+    "floor": "#d8c6a4"
+   }
+  }
+ },
+ "templates": {}
+}
