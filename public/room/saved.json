@@ -1,5 +1,5 @@
 {
- "stamp": 57,
+ "stamp": 81,
  "state": {
   "alt": {
    "art": "p_sea",
@@ -19,7 +19,7 @@
    "chair.cloth": "#5b8aa3",
    "chair.wood": "#c8a577",
    "curtain.cloth": "#a9c2d1",
-   "lamp.clay": "#f1eadd",
+   "lamp.clay": "#f4f2ed",
    "panel.paint": "#5b8aa3",
    "plant.clay": "#f1eadd",
    "rug.cloth": "#efe9dd",
@@ -33,8 +33,8 @@
    "art": "large",
    "bed": "oak",
    "bedding": "classic",
-   "bedside": "drawer",
-   "ceiling": "drum",
+   "bedside": "metal",
+   "ceiling": "rattan",
    "chair": "lounge",
    "curtain": "linen",
    "lamp": "ceramic",

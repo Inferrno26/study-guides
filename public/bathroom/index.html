@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Radhime sample bathroom</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Try tiles, sinks, taps and colours in one lifelike bathroom of Hotel Radhime.">
+<meta property="og:title" content="Hotel Radhime sample bathroom">
+<meta property="og:description" content="Try tiles, sinks, taps and colours in one lifelike bathroom.">
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="js/options.js"><link rel="modulepreload" href="js/picture.js">
+<link rel="stylesheet" href="/menu/menu.css">
+</head>
+<body class="sample">
+<main id="stage" aria-label="Picture of the sample bathroom. Tap something in it to change it.">
+ <canvas id="photo" width="1440" height="900"></canvas>
+ <div id="load" role="status"><b>Sample bathroom</b><span>Setting up the bathroom…</span></div>
+ <div id="busy" hidden></div>
+ <button id="tag" hidden></button>
+</main>
+<header>
+ <h1>Bathroom</h1>
+ <div class="tools">
+  <button id="light" class="pill" aria-pressed="false">Evening</button>
+  <button id="cmp" class="pill" title="Hold to see the bathroom before your last change">Before</button>
+  <button id="undo" class="pill" disabled>Undo</button>
+ </div>
+</header>
+<section id="panel" aria-label="Choices">
+ <nav id="tabs" role="tablist" aria-label="What to change"></nav>
+ <div id="body"></div>
+</section>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="/menu/menu.js"></script>
+</body>
+</html>
