@@ -1,8 +1,8 @@
-// Tiny zero-dependency static server for the hotel walkthrough.
+// Tiny zero-dependency static server for the hotel pages.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), crypto = require('node:crypto');
 
 const PORT = process.env.PORT || 3000, ROOT = path.join(__dirname, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 
 // Load and compress every file once at startup. Only these files can be served.
 const files = new Map();
@@ -19,11 +19,12 @@ files.set('/robots.txt', (b => ({ body: b, gz: zlib.gzipSync(b), type: 'text/pla
 http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
   let name; try { name = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); return res.end('Bad request'); }
-  const f = files.get(name === '/' ? '/index.html' : name);
+  if (files.has(name + '/index.html')) { res.writeHead(302, { Location: name + '/' }); return res.end(); }
+  const f = files.get(name.endsWith('/') ? name + 'index.html' : name);
   if (!f) { if (path.extname(name)) { res.writeHead(404); return res.end('Not found'); } res.writeHead(302, { Location: '/' }); return res.end(); } // old study-guide links land on the walkthrough
   const head = { 'Content-Type': f.type, 'Cache-Control': 'no-cache', ETag: f.tag, 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', Vary: 'Accept-Encoding' };
   if (req.headers['if-none-match'] === f.tag) { res.writeHead(304, head); return res.end(); }
   const gzip = /\bgzip\b/.test(req.headers['accept-encoding'] || ''), body = gzip ? f.gz : f.body;
   if (gzip) head['Content-Encoding'] = 'gzip'; head['Content-Length'] = body.length;
   res.writeHead(200, head); res.end(req.method === 'HEAD' ? undefined : body);
-}).listen(PORT, () => console.log(`Hotel walkthrough on port ${PORT}`));
+}).listen(PORT, () => console.log(`Hotel pages on port ${PORT}`));

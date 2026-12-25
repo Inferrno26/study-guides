@@ -33,8 +33,9 @@
 <link rel="modulepreload" href="js/styles.js">
 <link rel="modulepreload" href="js/three.js">
 <link rel="modulepreload" href="js/ui.js">
+<link rel="stylesheet" href="/menu/menu.css">
 </head>
-<body>
+<body class="walkthrough">
 <!-- The page only holds the buttons. The 3D starts in js/main.js, and the floors are in data/. -->
 <div id="view" aria-label="3D model of the hotel floors. Walk with WASD or the joystick, drag to look around."></div>
 <div id="load"><div><h1>Hotel Radhime</h1><p id="lp">Building the floors in 3D…</p></div></div>
@@ -82,5 +83,6 @@
 <p>Walls, windows and columns follow the architect’s plan with our changes (floor 2 plan v7, floor 3 plan v3). The stairs and lift are redrawn from site photos, with estimated sizes. The two orange columns on floor 2 are missing from the architect’s plan, so check them on site. Furniture is a first layout. Room areas are measured from the plan and are approximate.</p></div>
 
 <script type="module" src="js/main.js"></script>
+<script type="module" src="/menu/menu.js"></script>
 </body>
 </html>

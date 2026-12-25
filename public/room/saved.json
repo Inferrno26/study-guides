@@ -1,0 +1,49 @@
+{
+ "stamp": 57,
+ "state": {
+  "alt": {
+   "art": "p_sea",
+   "bedding": "",
+   "rug": "r_border"
+  },
+  "bedwall": "#f4f2ed",
+  "col": {
+   "art.wood": "#e4d6c2",
+   "bed.wood": "#e4d6c2",
+   "bedding.cushion": "#2b4560",
+   "bedding.linen": "#f5f3ee",
+   "bedding.throw": "#a9c2d1",
+   "bedside.wood": "#e4d6c2",
+   "ceiling.cane": "#c49a66",
+   "ceiling.cloth": "#ece1cd",
+   "chair.cloth": "#5b8aa3",
+   "chair.wood": "#c8a577",
+   "curtain.cloth": "#a9c2d1",
+   "lamp.clay": "#f1eadd",
+   "panel.paint": "#5b8aa3",
+   "plant.clay": "#f1eadd",
+   "rug.cloth": "#efe9dd",
+   "rug.pattern": "#7ba3b5",
+   "wardrobe.wood": "#e4d6c2"
+  },
+  "floor": "f_pale",
+  "paper": "",
+  "pattern": "#a9c2d1",
+  "use": {
+   "art": "large",
+   "bed": "oak",
+   "bedding": "classic",
+   "bedside": "drawer",
+   "ceiling": "drum",
+   "chair": "lounge",
+   "curtain": "linen",
+   "lamp": "ceramic",
+   "panel": "arch",
+   "plant": "monstera",
+   "rug": "flat",
+   "wardrobe": "closed"
+  },
+  "walls": "#f4f2ed"
+ },
+ "mixes": {}
+}

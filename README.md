@@ -1,9 +1,11 @@
-# Hotel Radhime walkthrough
+# Hotel Radhime
 
-A 3D walkthrough of floors 2 and 3, to share by link. No dependencies: `npm start` (port 3000, or `PORT`). Railway deploys `main`.
+Pages about the hotel, to share by link. No dependencies: `npm start` (port 3000, or `PORT`). Railway deploys `main`.
 
-- `public/` is the site. `public/data/floor-N.json` holds the plans and furniture.
-- `public/data/saved.json` is the design (colours and changes) as it was when the site was last updated.
-- Visitors can try things, but nothing they change is saved.
+- `/` 3D walkthrough of floors 2 and 3 (`public/`)
+- `/room/` lifelike sample room to mix and match (`public/room/`)
+- `public/menu/menu.js` is the menu on every page. To add a page, give it a folder and add one line there.
+
+The designs shown are the ones from when the site was last updated (`data/saved.json`, `room/saved.json`). Visitors can try things. Their changes never reach anyone else.
 
 The Fall 2026 midterm study guides that used to be here are on the branch `midterm-guides`.
